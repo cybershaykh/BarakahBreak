@@ -4,8 +4,8 @@
 // ============================================================================
 const CONFIG = {
   version: '1.0.0',
-  // Hosted directly on this Vercel site so clicking Download starts immediately without leaving the page.
-  apkUrl: './downloads/BarakahBreak.apk',
+  // Hosted via Vercel rewrite to the latest GitHub Release APK (query busts old browser cache).
+  apkUrl: './downloads/BarakahBreak.apk?v=2',
   repoUrl: 'https://github.com/cybershaykh/BarakahBreak',
   virusTotalUrl: '', // Paste your VirusTotal scan link after uploading the APK
   waitlistEndpoint: '', // Optional: Formspree / Loops / Tally JSON endpoint (e.g. 'https://formspree.io/f/xxxxxx')

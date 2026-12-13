@@ -5,6 +5,10 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/downloads/BarakahBreak.apk",
+      "destination": "https://github.com/cybershaykh/BarakahBreak/releases/latest/download/BarakahBreak2.apk"
+    },
+    {
       "source": "/downloads/BarakahBreak2.apk",
       "destination": "https://github.com/cybershaykh/BarakahBreak/releases/latest/download/BarakahBreak2.apk"
     }
@@ -14,9 +18,9 @@
       "source": "/downloads/(.*\\.apk)",
       "headers": [
         { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
-        { "key": "Content-Disposition", "value": "attachment; filename=\"BarakahBreak2.apk\"" },
+        { "key": "Content-Disposition", "value": "attachment; filename=\"BarakahBreak.apk\"" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]
     }
   ]
