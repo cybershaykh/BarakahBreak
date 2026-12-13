@@ -4,7 +4,8 @@
 // ============================================================================
 const CONFIG = {
   version: '1.0.0',
-  apkUrl: 'https://github.com/cybershaykh/BarakahBreak/releases/latest/download/BarakahBreak.apk',
+  // Hosted directly on this Vercel site so clicking Download starts immediately without leaving the page.
+  apkUrl: './downloads/BarakahBreak.apk',
   repoUrl: 'https://github.com/cybershaykh/BarakahBreak',
   virusTotalUrl: '', // Paste your VirusTotal scan link after uploading the APK
   waitlistEndpoint: '', // Optional: Formspree / Loops / Tally JSON endpoint (e.g. 'https://formspree.io/f/xxxxxx')
@@ -82,18 +83,38 @@ function wireLinks() {
     }
   }
 
+  let apkAvailable = true;
+
+  // On HTTP(S), check if the APK is uploaded and display its real file size automatically.
+  if (window.location.protocol.startsWith('http')) {
+    fetch(CONFIG.apkUrl, { method: 'HEAD' })
+      .then((res) => {
+        if (!res.ok) {
+          apkAvailable = false;
+          return;
+        }
+        const bytes = Number(res.headers.get('content-length') || 0);
+        if (bytes > 0 && dlBoxMeta) {
+          const mb = (bytes / (1024 * 1024)).toFixed(1);
+          dlBoxMeta.textContent = `Signed Release APK · v${CONFIG.version} · ${mb} MB · Android 8–16`;
+        }
+      })
+      .catch(() => {
+        // Leave native download link enabled if HEAD is blocked by network/extension.
+      });
+  }
+
   document.querySelectorAll('[data-download-apk]').forEach((el) => {
-    if (!isPlaceholderUrl(CONFIG.apkUrl)) {
-      el.setAttribute('href', CONFIG.apkUrl);
-      el.setAttribute('download', `BarakahBreak-v${CONFIG.version}.apk`);
-    } else {
-      el.addEventListener('click', (e) => {
+    el.setAttribute('href', CONFIG.apkUrl);
+    el.setAttribute('download', `BarakahBreak-v${CONFIG.version}.apk`);
+    el.addEventListener('click', (e) => {
+      if (!apkAvailable) {
         e.preventDefault();
         showDownloadNote(
-          'APK download link not configured yet: upload your --profile demo APK to GitHub Releases and paste the URL into CONFIG.apkUrl in web/app.js.',
+          'APK file not uploaded yet: build with `npx eas-cli@latest build -p android --profile demo`, save it to web/downloads/BarakahBreak.apk, and push to GitHub.',
         );
-      });
-    }
+      }
+    });
   });
 }
 
