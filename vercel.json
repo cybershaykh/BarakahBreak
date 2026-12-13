@@ -3,6 +3,12 @@
   "buildCommand": null,
   "outputDirectory": "web",
   "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/downloads/BarakahBreak.apk",
+      "destination": "https://github.com/cybershaykh/BarakahBreak/releases/latest/download/BarakahBreak.apk"
+    }
+  ],
   "headers": [
     {
       "source": "/downloads/(.*\\.apk)",

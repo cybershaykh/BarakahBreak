@@ -111,7 +111,7 @@ function wireLinks() {
       if (!apkAvailable) {
         e.preventDefault();
         showDownloadNote(
-          'APK file not uploaded yet: build with `npx eas-cli@latest build -p android --profile demo`, save it to web/downloads/BarakahBreak.apk, and push to GitHub.',
+          'APK release not published yet: upload BarakahBreak.apk to GitHub Releases (v1.0.0) and this button will download it directly.',
         );
       }
     });
