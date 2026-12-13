@@ -5,7 +5,7 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/downloads/BarakahBreak.apk",
+      "source": "/downloads/BarakahBreak2.apk",
       "destination": "https://github.com/cybershaykh/BarakahBreak/releases/latest/download/BarakahBreak2.apk"
     }
   ],
